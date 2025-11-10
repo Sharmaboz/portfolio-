@@ -1,19 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>my portfolio</title>
-    </head>
-    <body>
-        <h1>sharmake portfolio</h1>
-        <h2>i am a web developer</h2>
-        <hr />
-        <h3><a href="./public/birthday-invite.html">birthday invite website</a></h3>
-        <img src="./assets/images/birthday-invite.png" alt="birthday invite website picture" height="200"/>
-        <h3><a href="./public/movie-ranking.html">movie ranking website</a></h3>
-        <img src="./assets/images/movie-ranking.png" alt="movie ranking website picture" height="200"/>
-        <hr />
-        <a href="../4.3 HTML Porfolio Project/public/about.html">about me</a>
-        <a href="../4.3 HTML Porfolio Project/public/contact.html">contact me</a>
-    </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alotan Barber Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1Bhi3P3S4lqxSmHgwlHGawEq+y3OCAXoTr4a9L5xRcmRl6tO2cNhbbXfk04r72Pm3Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --accent: #f7d774;
+      --bg-dark: #070707;
+      --card-bg: rgba(0, 0, 0, 0.85);
+      --muted: rgba(255, 255, 255, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lexend', sans-serif;
+      color: #fff;
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(120deg, rgba(7, 7, 7, 0.9) 20%, rgba(7, 7, 7, 0.35) 70%), url('https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 7, 7, 0.75) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem clamp(1.5rem, 5vw, 6rem) 0;
+      letter-spacing: 0.2rem;
+    }
+
+    .brand {
+      font-weight: 500;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      font-size: 0.95rem;
+    }
+
+    .nav-links li {
+      list-style: none;
+      position: relative;
+    }
+
+    .nav-links li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li:hover::after,
+    .nav-links li:focus-within::after {
+      width: 100%;
+    }
+
+    .nav-links .dropdown {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin: 0 auto 5vh;
+      padding: clamp(3rem, 10vw, 9rem) clamp(1.5rem, 6vw, 4rem) 0;
+    }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      letter-spacing: 0.1rem;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      line-height: 1.05;
+    }
+
+    .hero-subtitle {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      margin-top: 0.5rem;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .contact-strip {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+      margin: 0 clamp(1.5rem, 6vw, 6rem) clamp(2rem, 5vw, 4rem);
+      background: var(--card-bg);
+      border-radius: clamp(1.25rem, 2vw, 1.75rem);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    .contact-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+      letter-spacing: 0.04rem;
+    }
+
+    .contact-item p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+      }
+
+      .contact-strip {
+        margin: 0 1.25rem 2rem;
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 110vh;
+      }
+
+      .contact-strip {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <header class="navbar">
+      <div class="brand">ALOTAN</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" aria-current="page">Home</a></li>
+          <li>
+            <a class="dropdown" href="#services">
+              Haircut
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="hero-content" id="home">
+      <h1 class="hero-title">Alotan</h1>
+      <p class="hero-subtitle">Barber Shop</p>
+    </div>
+
+    <div class="contact-strip" id="contact">
+      <div class="contact-item">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <div>
+          <h4>+1 234 5633 342</h4>
+          <p>Call us 24/7 &mdash; we will get back to you ASAP.</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <div>
+          <h4>249 Division Rad</h4>
+          <p>Fake St. New York, New York City,<br />PO 2923 USA</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+        <div>
+          <h4>Daily: 8 am – 10 pm</h4>
+          <p>Mon–Fri, Sunday<br />Saturday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+
 </html>
